@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Chatly – xabarlar, guruhlar va qo‘ng‘iroqlar uchun messenger" />
+    <meta name="theme-color" content="#121519" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Chatly – Modern Messenger</title>
+    <script>
+      // Sahifa yuklanishidan oldin mavzuni qo'llash (oq "miltillash"ning oldini oladi)
+      try {
+        var s = JSON.parse(localStorage.getItem('chatly:settings') || '{}')
+        var t = s.theme || 'dark'
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        if (t === 'dark') document.documentElement.classList.add('dark')
+      } catch (e) {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
